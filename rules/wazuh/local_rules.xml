@@ -1,0 +1,30 @@
+<group name="custom_detections,">
+
+  <rule id="100001" level="10" frequency="5" timeframe="60">
+    <if_matched_sid>5710</if_matched_sid>
+    <same_source_ip />
+    <description>High-Severity SSH Brute-Force attack detected.</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+  </rule>
+
+  <rule id="100002" level="12">
+    <if_sid>5901, 5902</if_sid>
+    <regex type="pcre2">(?i)(backdoor|admin|root|hack|test)</regex>
+    <description>Suspicious local account creation detected.</description>
+    <mitre>
+      <id>T1136.001</id>
+    </mitre>
+  </rule>
+
+  <rule id="100003" level="12">
+    <if_sid>550</if_sid>
+    <match>/etc/crontab</match>
+    <description>Crontab persistence detected: /etc/crontab modified.</description>
+    <mitre>
+      <id>T1053.003</id>
+    </mitre>
+  </rule>
+
+</group>
