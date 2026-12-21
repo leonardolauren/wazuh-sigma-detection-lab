@@ -1,0 +1,27 @@
+title: Suspicious Local Account Creation
+id: d3b2e232-c8fd-4b7c-b917-54b9d7f578c5
+status: experimental
+description: Detects a suspicious local account creation
+author: leonardolauren
+date: 2026-12-21
+tags:
+  - attack.persistence
+  - attack.t1136.001
+logsource:
+  product: linux
+  service: auth
+detection:
+  selection_useradd:
+    - 'new user:'
+    - 'new group:'
+  selection_keywords:
+    - 'backdoor'
+    - 'admin'
+    - 'root'
+    - 'hack'
+    - 'test'
+  condition: selection_useradd and selection_keywords
+falsepositives:
+  - testing SIEM tools triggers
+  - creating new user for testing
+level: critical

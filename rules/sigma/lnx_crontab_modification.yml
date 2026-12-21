@@ -1,0 +1,20 @@
+title: Suspicious crontab modification
+id: 6de4d199-02e0-4200-95b7-c344380f04fb
+status: experimental
+description: Detects modifications to /etc/crontab
+author: leonardolauren
+date: 2026-12-21
+tags:
+  - attack.persistence
+  - attack.t1053.003
+logsource:
+  product: linux
+  category: file_event
+detection:
+  selection:
+    TargetFilename: '/etc/crontab'
+  condition: selection
+falsepositives:
+  - sysadmin maintenance 
+  - package updates
+level: critical
